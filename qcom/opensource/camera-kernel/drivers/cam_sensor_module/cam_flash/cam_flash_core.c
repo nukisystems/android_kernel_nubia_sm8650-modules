@@ -1711,7 +1711,10 @@ int cam_flash_pmic_pkt_parser(struct cam_flash_ctrl *fctrl, void *arg)
 					rc);
 			cam_common_mem_free(flash_operation_info);
 			cam_mem_put_cpu_buf(cmd_desc->mem_handle);
-			goto end;
+			//goto end;
+			cam_common_mem_free(csl_packet);
+			cam_mem_put_cpu_buf(config.packet_handle);
+			break;
 		}
 		case CAMERA_SENSOR_FLASH_CMD_TYPE_QUERYCURR: {
 			int query_curr_ma = 0;
@@ -1789,7 +1792,10 @@ int cam_flash_pmic_pkt_parser(struct cam_flash_ctrl *fctrl, void *arg)
 				CAM_ERR(CAM_FLASH, "apply_setting failed: %d",
 					rc);
 			cam_mem_put_cpu_buf(cmd_desc->mem_handle);
-			goto end;
+			//goto end;
+			cam_common_mem_free(csl_packet);
+			cam_mem_put_cpu_buf(config.packet_handle);
+			break;
 		}
 		default:
 			CAM_ERR(CAM_FLASH, "Wrong cmd_type : %d",
